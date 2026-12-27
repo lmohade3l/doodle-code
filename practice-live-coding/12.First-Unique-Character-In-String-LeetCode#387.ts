@@ -4,9 +4,8 @@ function firstUniqChar(s: string): number {
         for (let i = 0; i < s.length; i++) {
                 seen.set(s[i], (seen.get(s[i]) ?? 0) + 1)
         }
-
-        for (const [key, value] of seen.entries()) {
-                if (value === 1) return s.indexOf(key)
+        for (let i = 0; i < s.length; i++) {
+                if (seen.get(s[i]) === 1) return i
         }
 
         return -1
