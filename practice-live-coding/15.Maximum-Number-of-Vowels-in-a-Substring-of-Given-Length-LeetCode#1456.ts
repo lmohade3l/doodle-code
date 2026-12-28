@@ -7,10 +7,12 @@ function maxVowels(s: string, k: number): number {
         }
 
         let maxCount = count
+        if (maxCount === k) return k
 
         for (let right = k; right < s.length; right++) {
                 count += (vowels.includes(s[right]) ? 1 : 0) - (vowels.includes(s[right - k]) ? 1 : 0)
                 maxCount = Math.max(maxCount, count)
+                if (maxCount === k) return k
         }
 
         return maxCount
